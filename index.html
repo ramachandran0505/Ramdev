@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ramdev Labs | Ramachandran B, web and mobile developer</title>
+<meta name="description" content="Ramachandran B builds web apps and mobile tools with React, React Native, Node.js, Express and MongoDB.">
+<meta name="theme-color" content="#EAF7F7">
+<script>document.documentElement.classList.add("js")</script>
+<meta property="og:title" content="Ramdev Labs | Ramachandran B, web and mobile developer">
+<meta property="og:description" content="Full-stack web and mobile development with React, React Native, Node.js, Express and MongoDB.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ramdevlabs.in">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231E5557'/%3E%3Ctext x='32' y='46' font-family='Arial' font-weight='700' font-size='40' text-anchor='middle' fill='%2385CED1'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 60 / 30 / 10 */
+  --mist:#EAF7F7;
+  --lagoon:#1E5557;
+  --aqua:#85CED1;
+  --muted:#3E6B6D;
+  --pad:clamp(18px,4vw,56px);
+  --display:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{font-family:var(--display);background:var(--mist);color:var(--lagoon);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+p{font-family:var(--serif);line-height:1.6}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--aqua);color:var(--lagoon)}
+:focus-visible{outline:3px solid var(--lagoon);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--aqua)}
+.wrap{max-width:1400px;margin:0 auto;padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
+.skip{position:absolute;left:12px;top:-60px;background:var(--lagoon);color:var(--mist);padding:10px 16px;font-weight:700;z-index:50;text-decoration:none}
+.skip:focus{top:12px}
+
+/* header */
+header{position:sticky;top:0;background:var(--mist);border-bottom:2px solid var(--lagoon);z-index:20}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:800;letter-spacing:-.02em;text-decoration:none;font-size:19px;white-space:nowrap}
+.logo span{background:var(--aqua);padding:0 6px;margin-left:2px;transition:background .2s,color .2s}
+nav{display:flex;gap:6px}
+nav a{text-decoration:none;font-size:15px;font-weight:500;padding:6px 10px}
+nav a[aria-current="true"]{background:var(--aqua)}
+.menu-btn{display:none;align-items:center;gap:10px;font-weight:700;font-size:15px;padding:8px 0}
+.menu-btn i{display:block;width:22px;height:14px;position:relative}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--lagoon);transition:transform .25s,top .25s}
+.menu-btn i::before{top:2px}.menu-btn i::after{top:10px}
+.nav-open .menu-btn i::before{top:6px;transform:rotate(45deg)}
+.nav-open .menu-btn i::after{top:6px;transform:rotate(-45deg)}
+.progress{position:absolute;left:0;bottom:-2px;height:4px;width:0;background:var(--aqua);border-right:2px solid var(--lagoon)}
+
+/* hero */
+.hero{border-bottom:2px solid var(--lagoon);padding:clamp(40px,8vw,104px) 0 clamp(36px,6vw,80px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "copy" "term";row-gap:clamp(28px,5vw,48px)}
+.hero h1{grid-area:title;font-size:clamp(54px,15vw,200px);line-height:1;letter-spacing:-.045em;font-weight:800}
+.hero h1 .ln{display:block;overflow:hidden;padding:0 .08em .22em 0;margin-bottom:-.22em}
+.hero h1 .ln>span{display:inline-block;text-shadow:.04em .04em 0 var(--aqua);transform:translateY(110%);animation:rise .95s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+.copy{grid-area:copy}
+.copy p{font-size:clamp(19px,2.2vw,26px);max-width:34ch;line-height:1.4}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:16px;padding:15px 26px;border:2px solid var(--lagoon);transition:transform .15s,box-shadow .15s}
+.btn.primary{background:var(--aqua)}
+.fade{opacity:0;animation:up .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+
+/* hero card (the one memorable thing) */
+.term{grid-area:term;background:var(--lagoon);color:var(--mist);box-shadow:8px 8px 0 var(--aqua);min-width:0;margin-right:8px}
+.term-bar{display:flex;align-items:center;gap:7px;padding:11px 16px;border-bottom:2px solid rgba(234,247,247,.22);font-size:13px;font-weight:500}
+.term-bar b{width:10px;height:10px;border-radius:50%;border:2px solid var(--mist)}
+.term-bar .file{margin-left:8px}
+.term-bar .st{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--aqua);font-weight:700}
+.term-bar .st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--aqua);animation:pulse 1.8s infinite}
+.term-body{display:block;padding:18px 18px 22px;font-family:var(--mono);font-size:clamp(11px,3.3vw,13.5px);line-height:1.75;white-space:pre;overflow:hidden}
+.tl{display:block;clip-path:inset(0 100% 0 0);animation:type .42s steps(var(--n,20),end) forwards;animation-delay:calc(1.5s + var(--i,0)*.3s)}
+.k{color:var(--aqua)}
+.caret{display:inline-block;width:.6em;height:1.1em;background:var(--aqua);vertical-align:-.2em;margin-left:2px;opacity:0;animation:blink 1s steps(2) infinite;animation-delay:6.6s;animation-fill-mode:backwards}
+
+/* sections */
+section{border-bottom:2px solid var(--lagoon);padding:clamp(44px,7vw,100px) 0}
+h2{font-size:clamp(36px,5.6vw,80px);line-height:.98;letter-spacing:-.035em;font-weight:800;margin-bottom:clamp(28px,5vw,60px);max-width:16ch}
+.dark{background:var(--lagoon);color:var(--mist)}
+
+/* marquee */
+.marquee{overflow:hidden;background:var(--aqua);border-bottom:2px solid var(--lagoon);padding:14px 0;white-space:nowrap}
+.track{display:inline-flex;animation:scroll 40s linear infinite;will-change:transform}
+.track span{font-size:clamp(20px,2.8vw,32px);font-weight:700;letter-spacing:-.02em;padding-right:34px}
+.track span::after{content:"";display:inline-block;width:.42em;height:.42em;background:var(--lagoon);margin-left:34px;vertical-align:.1em}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--mist)}
+.svc{padding:clamp(22px,2.6vw,32px);border-right:2px solid var(--mist);display:flex;flex-direction:column;gap:14px;min-height:270px;transition:background .25s,color .25s}
+.svc:last-child{border-right:0}
+.svc h3{font-size:clamp(26px,2.6vw,32px);letter-spacing:-.025em;line-height:1.05;font-weight:800}
+.svc p{font-size:17px}
+.svc ul{list-style:none;margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;font-size:13.5px;font-weight:500}
+.svc li{border:1.5px solid currentColor;padding:3px 9px}
+
+/* projects */
+.work{border-top:2px solid var(--lagoon)}
+.proj{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:var(--pad);padding:clamp(28px,4vw,44px) 0;border-bottom:2px solid var(--lagoon);transition:background .25s}
+.proj h3{font-size:clamp(28px,3.6vw,48px);letter-spacing:-.035em;line-height:1;font-weight:800}
+.proj .desc{margin-top:16px;font-size:clamp(17px,1.4vw,19px);max-width:46ch}
+.side{display:flex;flex-direction:column;gap:18px}
+.side .kind{font-weight:700;font-size:15px}
+.tech{list-style:none;display:flex;flex-wrap:wrap;gap:6px;font-size:14px;font-weight:500}
+.tech li{border:1.5px solid var(--lagoon);padding:3px 10px}
+.lnks{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:auto}
+.lnk{font-weight:700;text-decoration:none;border-bottom:2px solid var(--lagoon);padding-bottom:1px}
+.lnk:hover{background:var(--lagoon);color:var(--aqua)}
+.flow{list-style:none;counter-reset:s;display:flex;flex-wrap:wrap;margin-top:24px}
+.flow li{counter-increment:s;display:flex;align-items:center;gap:9px;border:2px solid var(--lagoon);margin:0 -2px -2px 0;padding:9px 14px 9px 10px;font-weight:600;font-size:15px;background:transparent}
+.flow li::before{content:counter(s);flex:none;width:22px;height:22px;display:grid;place-items:center;background:var(--lagoon);color:var(--mist);font-size:12px;font-weight:700;border-radius:50%}
+.js .proj.in .flow li{animation:lit .45s ease forwards;animation-delay:calc(.25s + var(--k,0)*.55s)}
+.note{margin-top:24px;font-size:16px}
+.note a{font-weight:700}
+
+/* stack */
+.stack-group{margin-bottom:30px}
+.stack-group:last-child{margin-bottom:0}
+.stack-group h3{font-size:15px;font-weight:700;color:var(--muted);margin-bottom:12px}
+.stack{display:flex;flex-wrap:wrap;gap:10px}
+.stack span{border:2px solid var(--lagoon);padding:10px 18px;font-weight:700;font-size:17px;transition:background .15s,transform .2s}
+
+/* experience */
+.exp{border-top:2px solid var(--lagoon)}
+.exp .row{display:grid;grid-template-columns:1.1fr 1.4fr 170px;gap:var(--pad);padding:24px 0;border-bottom:2px solid var(--lagoon);align-items:baseline}
+.exp .role{font-size:clamp(21px,2.3vw,30px);font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.exp .inst{font-size:17px;font-weight:500}
+.exp .dates{text-align:right;color:var(--muted);font-weight:500;font-size:15px;font-variant-numeric:tabular-nums}
+.exp-note{margin-top:30px;font-size:clamp(18px,1.8vw,22px);max-width:52ch}
+
+/* about */
+.about-txt{font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.9vw,40px);line-height:1.28;letter-spacing:-.01em;max-width:28em}
+
+/* contact */
+.contact h2{font-size:clamp(46px,11vw,168px);line-height:.92;letter-spacing:-.045em;max-width:none;margin-bottom:0;overflow-wrap:anywhere}
+.contact .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:28px;margin-top:clamp(30px,5vw,60px);align-items:flex-end}
+.mailbox{display:flex;flex-direction:column;gap:14px;align-items:flex-start;min-width:0}
+.mail{font-size:clamp(20px,3.2vw,42px);font-weight:700;letter-spacing:-.02em;text-decoration:none;border-bottom:4px solid var(--aqua);color:var(--aqua);overflow-wrap:anywhere}
+.copy-btn{font-weight:700;font-size:15px;border:2px solid var(--aqua);color:var(--aqua);padding:8px 16px}
+.links{display:flex;gap:24px;font-weight:700;font-size:18px}
+.links a{text-decoration:none;border-bottom:2px solid var(--aqua)}
+
+footer{padding:22px 0;font-size:14px;border-top:2px solid var(--lagoon)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* utilities */
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--lagoon);color:var(--mist);border:2px solid var(--aqua);padding:12px 20px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:40}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px;display:grid;place-items:center;background:var(--aqua);border:2px solid var(--lagoon);font-weight:800;font-size:20px;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s;z-index:30}
+.totop.show{opacity:1;visibility:visible;transform:none}
+
+@keyframes rise{to{transform:translateY(0)}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes type{to{clip-path:inset(0 0 0 0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(133,206,209,.7)}70%{box-shadow:0 0 0 9px rgba(133,206,209,0)}100%{box-shadow:0 0 0 0 rgba(133,206,209,0)}}
+@keyframes lit{to{background:var(--aqua)}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* hover only on devices that can hover */
+@media (hover:hover){
+  nav a:hover{background:var(--aqua)}
+  .logo:hover span{background:var(--lagoon);color:var(--aqua)}
+  .btn:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--lagoon)}
+  .svc:hover{background:var(--aqua);color:var(--lagoon)}
+  .proj:hover{background:rgba(133,206,209,.22)}
+  .stack span:hover{background:var(--aqua);transform:translateY(-3px)}
+  .copy-btn:hover,.links a:hover,.mail:hover{background:var(--aqua);color:var(--lagoon)}
+  .marquee:hover .track{animation-play-state:paused}
+  .totop:hover{background:var(--lagoon);color:var(--aqua)}
+}
+
+/* two-column hero on wide screens */
+@media (min-width:1100px){
+  .hero-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-areas:"title term" "copy term";column-gap:var(--pad)}
+  .hero h1{font-size:clamp(100px,11.4vw,188px)}
+  .term{align-self:center}
+}
+@media (max-width:900px){
+  .services{grid-template-columns:1fr}
+  .svc{border-right:0;border-bottom:2px solid var(--mist);min-height:0}
+  .svc:last-child{border-bottom:0}
+  .proj{grid-template-columns:1fr;gap:20px}
+  .lnks{margin-top:0}
+  .exp .row{grid-template-columns:1fr;gap:4px;padding:20px 0}
+  .exp .dates{text-align:left}
+}
+@media (max-width:720px){
+  .menu-btn{display:inline-flex}
+  nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--mist);border-bottom:2px solid var(--lagoon)}
+  .nav-open nav{display:flex;animation:drop .2s ease}
+  nav a{font-size:22px;font-weight:700;padding:18px max(var(--pad),env(safe-area-inset-left));border-top:2px solid var(--lagoon)}
+  nav a[aria-current="true"]{background:var(--aqua)}
+}
+@media (max-width:520px){
+  .btn{flex:1;text-align:center;padding:14px 18px}
+  .stack span{padding:8px 14px;font-size:16px}
+  .links{gap:18px;font-size:17px}
+  .term{box-shadow:6px 6px 0 var(--aqua);margin-right:6px}
+  .term-bar .file{display:none}
+  .flow li{font-size:14px}
+}
+@media (max-width:360px){
+  .term-body{padding:14px 12px 18px}
+  h2{font-size:34px}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .hero{padding:28px 0}
+  header{position:static}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .fade{opacity:1!important}
+  .hero h1 .ln>span{transform:none!important}
+  .tl{clip-path:none!important}
+  .caret{opacity:1!important}
+  .flow li{background:var(--aqua)!important}
+  .track{transform:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Ramdev Labs home">Ramdev <span>Labs</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"><span>Menu</span><i aria-hidden="true"></i></button>
+    <nav id="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#work">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="progress" id="bar" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+<div id="top"></div>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <h1 aria-label="Code. Design. Ship."><span class="ln" aria-hidden="true"><span style="--d:.1s">Code.</span></span><span class="ln" aria-hidden="true"><span style="--d:.25s">Design.</span></span><span class="ln" aria-hidden="true"><span style="--d:.4s">Ship.</span></span></h1>
+
+    <div class="copy">
+      <p class="fade" style="--d:.9s">I'm Ramachandran B. I build web apps and mobile tools with React, React Native, Node.js, Express and MongoDB.</p>
+      <div class="cta fade" style="--d:1.05s">
+        <a class="btn primary" href="#contact">Start a project</a>
+        <a class="btn" href="#work">See projects</a>
+      </div>
+    </div>
+
+    <div class="term fade" style="--d:1.2s" role="img" aria-label="Profile summary. Ramachandran B, web and mobile developer, studying MCA in Coimbatore. Stack: React, React Native, Node.js, Express, MongoDB. Currently focusing on REST API design, MongoDB indexing and cloud deployment. Open to projects.">
+      <div class="term-bar" aria-hidden="true"><b></b><b></b><b></b><span class="file">profile.js</span><span class="st">Open to projects</span></div>
+      <code class="term-body" aria-hidden="true"><span class="tl" style="--i:0;--n:14"><span class="k">const</span> dev = {</span><span class="tl" style="--i:1;--n:26">  name: "Ramachandran B",</span><span class="tl" style="--i:2;--n:33">  role: "Web &amp; mobile developer",</span><span class="tl" style="--i:3;--n:26">  studying: "MCA, Coimbatore",</span><span class="tl" style="--i:4;--n:10">  stack: [</span><span class="tl" style="--i:5;--n:28">    "React", "React Native",</span><span class="tl" style="--i:6;--n:25">    "Node.js", "Express",</span><span class="tl" style="--i:7;--n:14">    "MongoDB"</span><span class="tl" style="--i:8;--n:5">  ],</span><span class="tl" style="--i:9;--n:10">  focus: [</span><span class="tl" style="--i:10;--n:23">    "REST API design",</span><span class="tl" style="--i:11;--n:24">    "MongoDB indexing",</span><span class="tl" style="--i:12;--n:23">    "Cloud deployment"</span><span class="tl" style="--i:13;--n:5">  ]</span><span class="tl" style="--i:14;--n:2">};<span class="caret"></span></span></code>
+    </div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Websites</span><span>Web apps</span><span>Mobile apps</span><span>React</span><span>React Native</span><span>Node.js</span><span>Express</span><span>MongoDB</span>
+  <span>Websites</span><span>Web apps</span><span>Mobile apps</span><span>React</span><span>React Native</span><span>Node.js</span><span>Express</span><span>MongoDB</span>
+</div></div>
+
+<section id="services" class="dark">
+  <div class="wrap">
+    <h2>What I build</h2>
+    <div class="services">
+      <article class="svc">
+        <h3>Websites</h3>
+        <p>Responsive web pages built with HTML, CSS and JavaScript, and React for larger front ends.</p>
+        <ul><li>HTML/CSS</li><li>JavaScript</li><li>React</li></ul>
+      </article>
+      <article class="svc">
+        <h3>Web apps</h3>
+        <p>Full-stack apps with a React front end, a Node.js and Express API, MongoDB, and JWT authentication with role-based permissions.</p>
+        <ul><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li></ul>
+      </article>
+      <article class="svc">
+        <h3>Mobile apps</h3>
+        <p>React Native apps built with Expo, including apps that store data on the device and work offline.</p>
+        <ul><li>React Native</li><li>Expo</li><li>AsyncStorage</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="work">
+
+      <article class="proj">
+        <div>
+          <h3>Ticket Management System</h3>
+          <p class="desc">A campus help desk that gives each complaint an owner and status. JWT authentication and role-based permissions determine who can submit, assign, and update tickets.</p>
+          <ol class="flow" aria-label="How it works">
+            <li style="--k:0">Submit a complaint</li><li style="--k:1">Assign staff</li><li style="--k:2">Track resolution</li>
+          </ol>
+        </div>
+        <div class="side">
+          <span class="kind">Web app</span>
+          <ul class="tech"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li></ul>
+          <div class="lnks">
+            <a class="lnk" href="https://tms042.rvscasmcafsd2k25.in/login" target="_blank" rel="noopener">Live site</a>
+            <a class="lnk" href="https://github.com/ramachandran0505/Tms-App" target="_blank" rel="noopener">Source code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div>
+          <h3>RVSCAS DevSphere</h3>
+          <p class="desc">A portal for MCA projects and events. Students can submit ideas and track their review status. Department administrators use a dashboard to review ideas and moderate feedback.</p>
+          <ol class="flow" aria-label="How it works">
+            <li style="--k:0">Submit an idea</li><li style="--k:1">Review it</li><li style="--k:2">Check its status</li>
+          </ol>
+        </div>
+        <div class="side">
+          <span class="kind">Web app</span>
+          <ul class="tech"><li>React</li><li>Vite</li><li>Node.js</li><li>Express</li><li>MongoDB</li></ul>
+          <div class="lnks">
+            <a class="lnk" href="https://www.rvscasmcafsd2k25.in/" target="_blank" rel="noopener">Live site</a>
+            <a class="lnk" href="https://github.com/ramachandran0505/Rvscas-DevSphere" target="_blank" rel="noopener">Source code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div>
+          <h3>FinovaX</h3>
+          <p class="desc">A finance tracker that stores transactions on the device so users can log expenses and review spending by category offline. The app supports light and dark themes.</p>
+          <ol class="flow" aria-label="How it works">
+            <li style="--k:0">Log a transaction</li><li style="--k:1">Save it on the device</li><li style="--k:2">Review spending</li>
+          </ol>
+        </div>
+        <div class="side">
+          <span class="kind">Mobile app</span>
+          <ul class="tech"><li>React Native</li><li>Expo</li><li>AsyncStorage</li></ul>
+          <div class="lnks">
+            <a class="lnk" href="https://github.com/ramachandran0505/FinovaX" target="_blank" rel="noopener">Source code</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <p class="note">All source code is on <a href="https://github.com/ramachandran0505" target="_blank" rel="noopener">github.com/ramachandran0505</a>.</p>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <h2>Tools I use</h2>
+    <div class="stack-group">
+      <h3>Web and mobile</h3>
+      <div class="stack"><span>JavaScript</span><span>React</span><span>React Native</span><span>Expo</span></div>
+    </div>
+    <div class="stack-group">
+      <h3>APIs and data</h3>
+      <div class="stack"><span>Node.js</span><span>Express</span><span>MongoDB</span></div>
+    </div>
+    <div class="stack-group">
+      <h3>Tooling</h3>
+      <div class="stack"><span>Git</span><span>Postman</span><span>Vercel</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience and education</h2>
+    <div class="exp">
+      <div class="row"><span class="role">MCA</span><span class="inst">RVS College of Arts and Science, Coimbatore</span><span class="dates">2025 – present</span></div>
+      <div class="row"><span class="role">Web Development Intern</span><span class="inst">IDM Tech Park, Erode</span><span class="dates">May 2024</span></div>
+      <div class="row"><span class="role">BCA</span><span class="inst">Sengunthar Arts and Science College, Tiruchengode</span><span class="dates">2025</span></div>
+    </div>
+    <p class="exp-note">At IDM Tech Park, I helped build and maintain responsive web pages using HTML, CSS, and JavaScript. I'm currently focusing on REST API design, MongoDB indexing, and cloud deployment.</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <p class="about-txt">I'm Ramachandran B, an MCA student at RVS College of Arts and Science, Coimbatore. I build campus web apps and mobile tools with React, React Native, Node.js, Express and MongoDB. Ramdev Labs is where I do that work.</p>
+  </div>
+</section>
+
+<section id="contact" class="contact dark">
+  <div class="wrap">
+    <h2>Let's build something.</h2>
+    <div class="row">
+      <div class="mailbox">
+        <a class="mail" href="mailto:hello@ramdevlabs.in">hello@ramdevlabs.in</a>
+        <button class="copy-btn" type="button" id="copyBtn" data-copy="hello@ramdevlabs.in">Copy email</button>
+      </div>
+      <div class="links">
+        <a href="https://github.com/ramachandran0505" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/ramachandran-exe/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Ramdev Labs</span>
+    <span>ramdevlabs.in</span>
+  </div>
+</footer>
+
+<a class="totop" id="toTop" href="#top" aria-label="Back to top">↑</a>
+<div class="toast" id="toast" role="status" aria-live="polite">Email copied</div>
+
+<script>
+(function(){
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var hdr=document.getElementById('hdr'),btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+  function setMenu(o){hdr.classList.toggle('nav-open',o);btn.setAttribute('aria-expanded',o?'true':'false');}
+  btn.addEventListener('click',function(){setMenu(btn.getAttribute('aria-expanded')!=='true');});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A')setMenu(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&btn.getAttribute('aria-expanded')==='true'){setMenu(false);btn.focus();}});
+  addEventListener('resize',function(){if(innerWidth>720)setMenu(false);});
+
+  var bar=document.getElementById('bar'),totop=document.getElementById('toTop'),h=document.documentElement,tick=false;
+  function upd(){var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%';totop.classList.toggle('show',h.scrollTop>700);tick=false;}
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});upd();
+
+  var toast=document.getElementById('toast'),tt;
+  function say(t){toast.textContent=t;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show');},1800);}
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var v=this.getAttribute('data-copy');
+    function fallback(){var a=document.createElement('textarea');a.value=v;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(a);say(ok?'Email copied':'Copy failed. Select the email and copy it.');}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(v).then(function(){say('Email copied');},fallback);}else{fallback();}
+  });
+
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+      nav.querySelectorAll('a').forEach(function(a){a.removeAttribute('aria-current');});
+      var a=nav.querySelector('a[href="#'+e.target.id+'"]');if(a)a.setAttribute('aria-current','true');
+    }});},{rootMargin:'-45% 0px -50% 0px'});
+    ['services','work','experience','about','contact'].forEach(function(id){var s=document.getElementById(id);if(s)spy.observe(s);});
+    var flows=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');flows.unobserve(e.target);}});},{threshold:.5});
+    document.querySelectorAll('.proj').forEach(function(p){flows.observe(p);});
+  }else{document.querySelectorAll('.proj').forEach(function(p){p.classList.add('in');});}
+})();
+</script>
+</body>
+</html>
