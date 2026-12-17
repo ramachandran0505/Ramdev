@@ -286,8 +286,18 @@ h2{
 .dark .sec-sub{color:rgba(243,246,248,.68)}
 
 /* Scroll Reveal */
-.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .75s var(--ease-out),transform .75s var(--ease-out);transition-delay:calc(var(--stagger,0) * .1s)}
-.js .reveal.is-in{opacity:1;transform:none}
+.js .reveal{
+  opacity:0;
+  transform:translate3d(0,22px,0) scale(.985);
+  transition:opacity .75s var(--ease-out),transform .75s var(--ease-out);
+  transition-delay:calc(var(--stagger,0) * .08s);
+}
+.js .reveal.is-in{opacity:1;transform:translate3d(0,0,0) scale(1)}
+
+/* Tactile Press Feedback (Touch & Desktop) */
+.btn:active,.lnk:active,.filter-btn:active,.wb-tab:active,.copy-btn:active,.phone-lnk:active,.totop:active{
+  transform:scale(.97);
+}
 
 /* Services */
 .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
@@ -614,6 +624,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @keyframes rise{to{transform:translateY(0)}}
 @keyframes up{to{opacity:1;transform:none}}
 @keyframes navDrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes navItemIn{from{opacity:0;transform:translate3d(-10px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 @keyframes lineIn{to{opacity:1;transform:none}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
 @keyframes scroll{to{transform:translateX(-50%)}}
@@ -833,6 +844,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   }
   .nav-open nav{display:flex;animation:navDrop .22s var(--ease-out) forwards}
   nav a{border-radius:0;min-height:48px;display:flex;align-items:center;padding:12px max(var(--pad),env(safe-area-inset-left));font-size:17px;color:var(--ink)}
+  .nav-open nav a{opacity:0;animation:navItemIn .28s var(--ease-out) forwards}
+  .nav-open nav a:nth-child(2){animation-delay:.03s}
+  .nav-open nav a:nth-child(3){animation-delay:.06s}
+  .nav-open nav a:nth-child(4){animation-delay:.09s}
+  .nav-open nav a:nth-child(5){animation-delay:.12s}
+  .nav-open nav a:nth-child(6){animation-delay:.15s}
+  .nav-open nav a:nth-child(7){animation-delay:.18s}
+  .nav-open nav a:nth-child(8){animation-delay:.21s}
   nav a[aria-current="true"],nav a[aria-current="true"]:not(.is-pill-active){background:var(--ink);color:var(--surface)}
   .wb-tab{min-height:44px;padding:10px 12px}
 }
