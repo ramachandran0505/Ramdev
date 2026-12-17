@@ -279,9 +279,17 @@ section{padding:clamp(36px,5vw,68px) 0;border-bottom:1px solid var(--line)}
   margin-bottom:clamp(20px,3.2vw,34px);
 }
 h2{
+  position:relative;display:inline-block;
   font-size:clamp(34px,5vw,64px);
   line-height:1.02;letter-spacing:-.035em;font-weight:700;
 }
+.sec-head h2::after{
+  content:"";display:block;width:44px;height:3px;margin-top:10px;border-radius:3px;
+  background:linear-gradient(90deg,var(--signal),var(--volt));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .65s var(--ease-out) .15s;
+}
+.sec-head.is-in h2::after{transform:scaleX(1)}
 .sec-sub{max-width:44ch;font-size:17px;color:var(--muted)}
 .dark .sec-sub{color:rgba(243,246,248,.68)}
 
@@ -535,7 +543,14 @@ h2{
 .about-facts div{
   display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
   padding-bottom:12px;border-bottom:1px solid var(--line);font-size:14.5px;
+  transition:opacity .5s var(--ease-out),transform .5s var(--ease-out);
 }
+.js .about-card:not(.is-in) .about-facts div{opacity:0;transform:translate3d(0,10px,0)}
+.js .about-card.is-in .about-facts div:nth-child(1){transition-delay:.1s}
+.js .about-card.is-in .about-facts div:nth-child(2){transition-delay:.18s}
+.js .about-card.is-in .about-facts div:nth-child(3){transition-delay:.26s}
+.js .about-card.is-in .about-facts div:nth-child(4){transition-delay:.34s}
+.js .about-card.is-in .about-facts div:nth-child(5){transition-delay:.42s}
 .about-facts div:last-child{border-bottom:0;padding-bottom:0}
 .about-facts dt{color:var(--muted);font-weight:500}
 .about-facts dd{font-weight:600;color:var(--ink);text-align:right;overflow-wrap:anywhere}
@@ -677,6 +692,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   display:grid;place-items:center;
   background:linear-gradient(135deg,#10B981,#059669);
   box-shadow:0 12px 24px rgba(16,185,129,.28);
+  transition:transform .35s var(--ease-spring);
 }
 .app-title-group{min-width:0;flex:1}
 .app-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
@@ -815,6 +831,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   .marquee:hover .track{animation-play-state:paused}
   .totop:hover{background:var(--signal);color:var(--surface);transform:translateY(-3px)}
   .app-spotlight:hover .phone-frame{animation-play-state:paused;transform:translateY(-6px) rotate(-1deg)}
+  .app-spotlight:hover .app-icon{transform:scale(1.06) rotate(-3deg)}
   .about-card:hover{transform:translateY(-4px);border-color:var(--signal);box-shadow:0 22px 48px rgba(15,35,41,.09)}
   .back-link:hover{border-color:var(--ink);transform:translateX(-2px)}
 }
@@ -833,6 +850,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   .exp .dates{text-align:left}
 }
 @media (max-width:760px){
+  .js .reveal{transform:translate3d(0,14px,0) scale(.99);transition-duration:.55s}
   .menu-btn{display:inline-flex}
   .nav-pill{display:none}
   nav{
@@ -878,7 +896,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .hero-anim,.js .reveal,.wb-pane.is-active .tl,.js .app-spotlight:not(.is-in):not(.is-route) .ps-habits li{opacity:1!important;transform:none!important}
+  .hero-anim,.js .reveal,.wb-pane.is-active .tl,.js .app-spotlight:not(.is-in):not(.is-route) .ps-habits li,.js .about-card:not(.is-in) .about-facts div{opacity:1!important;transform:none!important}
+  .sec-head h2::after{transform:scaleX(1)!important}
   .hero h1 .ln>span{transform:none!important}
   .track{transform:none!important}
 }
