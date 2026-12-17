@@ -247,12 +247,15 @@ test('styles.css defines palette tokens, responsive rules, and reduced-motion su
   assert.match(css, /overflow-x:\s*hidden/);
   assert.match(css, /min\(100%,/);
   assert.match(css, /@keyframes\s+navDrop/);
-  assert.match(css, /-apple-system,\s*BlinkMacSystemFont,\s*"Segoe UI",\s*Roboto,\s*Helvetica,\s*Arial,\s*sans-serif/);
+  assert.match(css, /@font-face/);
+  assert.match(css, /font-family:'Inter Variable'/);
+  assert.match(css, /font-weight:100 900/);
+  assert.match(css, /--font-sans:'Inter Variable',sans-serif/);
+  assert.doesNotMatch(css, /-apple-system|Segoe UI|Roboto|SF Pro/);
   assert.match(css, /-webkit-font-smoothing:\s*antialiased/);
   assert.match(css, /-moz-osx-font-smoothing:\s*grayscale/);
   assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
   assert.doesNotMatch(appRouteHtml, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
-  assert.doesNotMatch(css, /@font-face/);
 });
 
 test('script.js initializes year, scroll indicators, and mobile menu toggle', () => {

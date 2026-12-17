@@ -12,7 +12,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ramdevlabs.in">
 <link rel="canonical" href="https://ramdevlabs.in/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2329'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='700' font-size='38' text-anchor='middle' fill='%2300C4B4'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2329'/%3E%3Ctext x='32' y='45' font-family='Inter Variable,sans-serif' font-weight='700' font-size='38' text-anchor='middle' fill='%2300C4B4'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {
@@ -497,10 +498,19 @@
 
 <section id="contact" class="contact dark">
   <div class="spotlight" id="spotlight" aria-hidden="true"></div>
-  <div class="wrap">
-    <h2 class="reveal">Let's build something.</h2>
-    <div class="row reveal">
-      <div class="mailbox">
+  <div class="wrap contact-grid">
+    <div class="contact-intro reveal">
+      <div class="contact-eyebrow">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Open for freelance &amp; collaborations</span>
+      </div>
+      <h2>Let's build something.</h2>
+      <p class="contact-sub">Have a web app, mobile product, or API architecture in mind? Reach out directly by email, phone, or social.</p>
+    </div>
+
+    <div class="contact-panel reveal" style="--stagger:1">
+      <div class="contact-card-block">
+        <span class="contact-label">Email</span>
         <a class="mail" href="mailto:ramachandranboominathan@gmail.com">ramachandranboominathan@gmail.com</a>
         <div class="contact-actions">
           <button class="copy-btn" type="button" id="copyBtn" data-copy="ramachandranboominathan@gmail.com">
@@ -510,10 +520,14 @@
           <a class="phone-lnk" href="tel:+916381122084">+91 63811 22084</a>
         </div>
       </div>
-      <div class="links">
-        <a href="https://github.com/ramachandran0505" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/ramachandran-exe/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://www.instagram.com/ram__pvtz?evlk=YnVuOTRnY3UzOTB2" target="_blank" rel="noopener">Instagram</a>
+
+      <div class="contact-card-block contact-socials">
+        <span class="contact-label">Connect</span>
+        <div class="links">
+          <a href="https://github.com/ramachandran0505" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/ramachandran-exe/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://www.instagram.com/ram__pvtz?evlk=YnVuOTRnY3UzOTB2" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </div>
   </div>

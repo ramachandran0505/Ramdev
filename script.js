@@ -75,6 +75,7 @@
   var totop = document.getElementById('toTop');
   var expTimeline = document.getElementById('expTimeline');
   var expSpine = document.getElementById('expSpine');
+  var heroGridBg = typeof document.querySelector === 'function' ? document.querySelector('.hero-grid-bg') : null;
   var docEl = document.documentElement;
   var ticking = false;
 
@@ -84,6 +85,10 @@
     bar.style.width = (maxScroll > 0 ? (y / maxScroll) * 100 : 0) + '%';
     hdr.classList.toggle('is-scrolled', y > 16);
     totop.classList.toggle('show', y > 640);
+
+    if(heroGridBg && !reducedMotion){
+      heroGridBg.style.transform = 'translate3d(0,' + Math.min(y * 0.12, 48) + 'px,0)';
+    }
 
     if(expTimeline && expSpine){
       var rect = expTimeline.getBoundingClientRect();
