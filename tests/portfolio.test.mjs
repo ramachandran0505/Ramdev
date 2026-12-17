@@ -247,7 +247,7 @@ test('styles.css defines palette tokens, responsive rules, and reduced-motion su
   assert.match(css, /overflow-x:\s*hidden/);
   assert.match(css, /min\(100%,/);
   assert.match(css, /@keyframes\s+navDrop/);
-  assert.match(css, /-apple-system,\s*BlinkMacSystemFont,\s*"SF Pro Display",\s*"SF Pro Text",\s*sans-serif/);
+  assert.match(css, /-apple-system,\s*BlinkMacSystemFont,\s*"Segoe UI",\s*Roboto,\s*Helvetica,\s*Arial,\s*sans-serif/);
   assert.match(css, /-webkit-font-smoothing:\s*antialiased/);
   assert.match(css, /-moz-osx-font-smoothing:\s*grayscale/);
   assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
