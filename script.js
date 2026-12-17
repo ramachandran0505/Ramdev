@@ -45,11 +45,15 @@
       navLinks.forEach(function(a){ a.classList.remove('is-pill-active'); });
       return;
     }
-    navPill.style.width = target.offsetWidth + 'px';
-    navPill.style.transform = 'translateX(' + target.offsetLeft + 'px)';
-    navPill.classList.add('is-ready');
-    navLinks.forEach(function(a){
-      a.classList.toggle('is-pill-active', a === target);
+    var w = target.offsetWidth;
+    var x = target.offsetLeft;
+    requestAnimationFrame(function(){
+      navPill.style.width = w + 'px';
+      navPill.style.transform = 'translateX(' + x + 'px)';
+      navPill.classList.add('is-ready');
+      navLinks.forEach(function(a){
+        a.classList.toggle('is-pill-active', a === target);
+      });
     });
   }
   navLinks.forEach(function(link){
