@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ramdev Labs | Ramachandran B, web and mobile developer</title>
 <meta name="description" content="Ramachandran B builds web apps and mobile tools with React, React Native, Node.js, Express and MongoDB.">
-<meta name="theme-color" content="#EAF7F7">
+<meta name="theme-color" content="#F3F6F8">
 <script>document.documentElement.classList.add("js")</script>
 <meta property="og:title" content="Ramdev Labs | Ramachandran B, web and mobile developer">
 <meta property="og:description" content="Full-stack web and mobile development with React, React Native, Node.js, Express and MongoDB.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ramdevlabs.in">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231E5557'/%3E%3Ctext x='32' y='46' font-family='Arial' font-weight='700' font-size='40' text-anchor='middle' fill='%2385CED1'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2329'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='700' font-size='38' text-anchor='middle' fill='%2300C4B4'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -22,11 +22,18 @@
 
 <header id="hdr">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Ramdev Labs home">Ramdev <span>Labs</span></a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"><span>Menu</span><i aria-hidden="true"></i></button>
+    <a class="logo" href="#top" aria-label="Ramdev Labs home">
+      <span class="logo-mark" aria-hidden="true">R</span>
+      <span class="logo-text">Ramdev <em>Labs</em></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">
+      <span>Menu</span><i aria-hidden="true"></i>
+    </button>
     <nav id="nav" aria-label="Main">
+      <span class="nav-pill" id="navPill" aria-hidden="true"></span>
       <a href="#services">Services</a>
       <a href="#work">Projects</a>
+      <a href="#stack">Tools</a>
       <a href="#experience">Experience</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -38,45 +45,105 @@
 <main id="main">
 <div id="top"></div>
 
-<div class="hero">
+<section class="hero" aria-label="Introduction">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
   <div class="wrap hero-grid">
-    <h1 aria-label="Code. Design. Ship."><span class="ln" aria-hidden="true"><span style="--d:.1s">Code.</span></span><span class="ln" aria-hidden="true"><span style="--d:.25s">Design.</span></span><span class="ln" aria-hidden="true"><span style="--d:.4s">Ship.</span></span></h1>
-
-    <div class="copy">
-      <p class="fade" style="--d:.9s">I'm Ramachandran B. I build web apps and mobile tools with React, React Native, Node.js, Express and MongoDB.</p>
-      <div class="cta fade" style="--d:1.05s">
-        <a class="btn primary" href="#contact">Start a project</a>
-        <a class="btn" href="#work">See projects</a>
+    <div class="hero-left">
+      <div class="status-badge hero-anim" style="--d:0.05s">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Available for web &amp; mobile projects</span>
+      </div>
+      <h1 aria-label="Code. Design. Ship.">
+        <span class="ln" aria-hidden="true"><span style="--d:.12s">Code.</span></span>
+        <span class="ln" aria-hidden="true"><span style="--d:.24s">Design.</span></span>
+        <span class="ln accent-ln" aria-hidden="true"><span style="--d:.36s">Ship.</span></span>
+      </h1>
+      <p class="hero-lead hero-anim" style="--d:.52s">
+        I'm <strong>Ramachandran B</strong>. I build web apps and mobile tools with React, React Native, Node.js, Express and MongoDB.
+      </p>
+      <div class="cta hero-anim" style="--d:.64s">
+        <a class="btn primary magnetic" href="#contact">
+          <span>Start a project</span>
+        </a>
+        <a class="btn secondary magnetic" href="#work">
+          <span>See projects</span>
+        </a>
       </div>
     </div>
 
-    <div class="term fade" style="--d:1.2s" role="img" aria-label="Profile summary. Ramachandran B, web and mobile developer, studying MCA in Coimbatore. Stack: React, React Native, Node.js, Express, MongoDB. Currently focusing on REST API design, MongoDB indexing and cloud deployment. Open to projects.">
-      <div class="term-bar" aria-hidden="true"><b></b><b></b><b></b><span class="file">profile.js</span><span class="st">Open to projects</span></div>
-      <code class="term-body" aria-hidden="true"><span class="tl" style="--i:0;--n:14"><span class="k">const</span> dev = {</span><span class="tl" style="--i:1;--n:26">  name: "Ramachandran B",</span><span class="tl" style="--i:2;--n:33">  role: "Web &amp; mobile developer",</span><span class="tl" style="--i:3;--n:26">  studying: "MCA, Coimbatore",</span><span class="tl" style="--i:4;--n:10">  stack: [</span><span class="tl" style="--i:5;--n:28">    "React", "React Native",</span><span class="tl" style="--i:6;--n:25">    "Node.js", "Express",</span><span class="tl" style="--i:7;--n:14">    "MongoDB"</span><span class="tl" style="--i:8;--n:5">  ],</span><span class="tl" style="--i:9;--n:10">  focus: [</span><span class="tl" style="--i:10;--n:23">    "REST API design",</span><span class="tl" style="--i:11;--n:24">    "MongoDB indexing",</span><span class="tl" style="--i:12;--n:23">    "Cloud deployment"</span><span class="tl" style="--i:13;--n:5">  ]</span><span class="tl" style="--i:14;--n:2">};<span class="caret"></span></span></code>
+    <div class="workbench hero-anim" id="workbench" style="--d:.45s" aria-label="Interactive developer profile">
+      <div class="wb-chrome">
+        <div class="wb-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="wb-tabs" role="tablist" aria-label="Profile files">
+          <button class="wb-tab is-active" role="tab" aria-selected="true" data-tab="profile" type="button">profile.js</button>
+          <button class="wb-tab" role="tab" aria-selected="false" data-tab="stack" type="button">stack.json</button>
+          <button class="wb-tab" role="tab" aria-selected="false" data-tab="status" type="button">focus.log</button>
+        </div>
+        <span class="wb-live"><i aria-hidden="true"></i>Live</span>
+      </div>
+      <div class="wb-body">
+        <pre class="wb-pane is-active" data-pane="profile"><code><span class="tl" style="--i:0"><span class="tk">const</span> developer = {</span>
+<span class="tl" style="--i:1">  name: <span class="ts">"Ramachandran B"</span>,</span>
+<span class="tl" style="--i:2">  studio: <span class="ts">"Ramdev Labs"</span>,</span>
+<span class="tl" style="--i:3">  role: <span class="ts">"Web &amp; mobile developer"</span>,</span>
+<span class="tl" style="--i:4">  location: <span class="ts">"Coimbatore, India"</span>,</span>
+<span class="tl" style="--i:5">  degree: <span class="ts">"MCA (2025 – present)"</span>,</span>
+<span class="tl" style="--i:6">  openToWork: <span class="tb">true</span></span>
+<span class="tl" style="--i:7">};<span class="caret"></span></span></code></pre>
+
+        <pre class="wb-pane" data-pane="stack" hidden><code><span class="tl" style="--i:0">{</span>
+<span class="tl" style="--i:1">  <span class="tk">"frontend"</span>: [<span class="ts">"React"</span>, <span class="ts">"JavaScript"</span>, <span class="ts">"HTML/CSS"</span>],</span>
+<span class="tl" style="--i:2">  <span class="tk">"mobile"</span>: [<span class="ts">"React Native"</span>, <span class="ts">"Expo"</span>, <span class="ts">"AsyncStorage"</span>],</span>
+<span class="tl" style="--i:3">  <span class="tk">"backend"</span>: [<span class="ts">"Node.js"</span>, <span class="ts">"Express"</span>, <span class="ts">"REST APIs"</span>],</span>
+<span class="tl" style="--i:4">  <span class="tk">"database"</span>: [<span class="ts">"MongoDB"</span>, <span class="ts">"Indexing"</span>],</span>
+<span class="tl" style="--i:5">  <span class="tk">"tooling"</span>: [<span class="ts">"Git"</span>, <span class="ts">"Postman"</span>, <span class="ts">"Vercel"</span>]</span>
+<span class="tl" style="--i:6">}</span></code></pre>
+
+        <pre class="wb-pane" data-pane="status" hidden><code><span class="tl" style="--i:0"><span class="tc">// Current engineering focus</span></span>
+<span class="tl" style="--i:1">[01] REST API design &amp; JWT role permissions</span>
+<span class="tl" style="--i:2">[02] MongoDB indexing &amp; query performance</span>
+<span class="tl" style="--i:3">[03] Offline-first React Native storage</span>
+<span class="tl" style="--i:4">[04] Cloud deployment &amp; CI workflows</span>
+<span class="tl" style="--i:5"><span class="tb">ready:</span> <span class="ts">hello@ramdevlabs.in</span><span class="caret"></span></span></code></pre>
+      </div>
     </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Websites</span><span>Web apps</span><span>Mobile apps</span><span>React</span><span>React Native</span><span>Node.js</span><span>Express</span><span>MongoDB</span>
+    <span>Websites</span><span>Web apps</span><span>Mobile apps</span><span>React</span><span>React Native</span><span>Node.js</span><span>Express</span><span>MongoDB</span>
   </div>
 </div>
 
-<div class="marquee" aria-hidden="true"><div class="track">
-  <span>Websites</span><span>Web apps</span><span>Mobile apps</span><span>React</span><span>React Native</span><span>Node.js</span><span>Express</span><span>MongoDB</span>
-  <span>Websites</span><span>Web apps</span><span>Mobile apps</span><span>React</span><span>React Native</span><span>Node.js</span><span>Express</span><span>MongoDB</span>
-</div></div>
-
-<section id="services" class="dark">
+<section id="services" class="dark band-services">
   <div class="wrap">
-    <h2>What I build</h2>
+    <div class="sec-head reveal">
+      <h2>What I build</h2>
+      <p class="sec-sub">End-to-end interfaces, APIs, and mobile apps designed for real-world use.</p>
+    </div>
     <div class="services">
-      <article class="svc">
+      <article class="svc reveal" style="--stagger:0">
+        <div class="svc-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 14l-2 2 2 2"/><path d="M15 14l2 2-2 2"/></svg>
+        </div>
         <h3>Websites</h3>
         <p>Responsive web pages built with HTML, CSS and JavaScript, and React for larger front ends.</p>
         <ul><li>HTML/CSS</li><li>JavaScript</li><li>React</li></ul>
       </article>
-      <article class="svc">
+      <article class="svc reveal" style="--stagger:1">
+        <div class="svc-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
         <h3>Web apps</h3>
         <p>Full-stack apps with a React front end, a Node.js and Express API, MongoDB, and JWT authentication with role-based permissions.</p>
         <ul><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li></ul>
       </article>
-      <article class="svc">
+      <article class="svc reveal" style="--stagger:2">
+        <div class="svc-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
+        </div>
         <h3>Mobile apps</h3>
         <p>React Native apps built with Expo, including apps that store data on the device and work offline.</p>
         <ul><li>React Native</li><li>Expo</li><li>AsyncStorage</li></ul>
@@ -87,55 +154,73 @@
 
 <section id="work">
   <div class="wrap">
-    <h2>Projects</h2>
+    <div class="sec-head reveal">
+      <h2>Projects</h2>
+      <p class="sec-sub">Selected web platforms and mobile applications shipped from concept to production.</p>
+    </div>
     <div class="work">
 
-      <article class="proj">
-        <div>
+      <article class="proj reveal">
+        <div class="proj-main">
+          <div class="proj-meta">
+            <span class="kind">Web app</span>
+            <span class="proj-year">Campus Help Desk</span>
+          </div>
           <h3>Ticket Management System</h3>
           <p class="desc">A campus help desk that gives each complaint an owner and status. JWT authentication and role-based permissions determine who can submit, assign, and update tickets.</p>
           <ol class="flow" aria-label="How it works">
-            <li style="--k:0">Submit a complaint</li><li style="--k:1">Assign staff</li><li style="--k:2">Track resolution</li>
+            <li style="--k:0"><span class="step-dot">1</span><span>Submit a complaint</span></li>
+            <li style="--k:1"><span class="step-dot">2</span><span>Assign staff</span></li>
+            <li style="--k:2"><span class="step-dot">3</span><span>Track resolution</span></li>
           </ol>
         </div>
         <div class="side">
-          <span class="kind">Web app</span>
           <ul class="tech"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li></ul>
           <div class="lnks">
-            <a class="lnk" href="https://tms042.rvscasmcafsd2k25.in/login" target="_blank" rel="noopener">Live site</a>
+            <a class="lnk primary-lnk" href="https://tms042.rvscasmcafsd2k25.in/login" target="_blank" rel="noopener">Live site</a>
             <a class="lnk" href="https://github.com/ramachandran0505/Tms-App" target="_blank" rel="noopener">Source code</a>
           </div>
         </div>
       </article>
 
-      <article class="proj">
-        <div>
+      <article class="proj reveal">
+        <div class="proj-main">
+          <div class="proj-meta">
+            <span class="kind">Web app</span>
+            <span class="proj-year">Department Portal</span>
+          </div>
           <h3>RVSCAS DevSphere</h3>
           <p class="desc">A portal for MCA projects and events. Students can submit ideas and track their review status. Department administrators use a dashboard to review ideas and moderate feedback.</p>
           <ol class="flow" aria-label="How it works">
-            <li style="--k:0">Submit an idea</li><li style="--k:1">Review it</li><li style="--k:2">Check its status</li>
+            <li style="--k:0"><span class="step-dot">1</span><span>Submit an idea</span></li>
+            <li style="--k:1"><span class="step-dot">2</span><span>Review it</span></li>
+            <li style="--k:2"><span class="step-dot">3</span><span>Check its status</span></li>
           </ol>
         </div>
         <div class="side">
-          <span class="kind">Web app</span>
           <ul class="tech"><li>React</li><li>Vite</li><li>Node.js</li><li>Express</li><li>MongoDB</li></ul>
           <div class="lnks">
-            <a class="lnk" href="https://www.rvscasmcafsd2k25.in/" target="_blank" rel="noopener">Live site</a>
+            <a class="lnk primary-lnk" href="https://www.rvscasmcafsd2k25.in/" target="_blank" rel="noopener">Live site</a>
             <a class="lnk" href="https://github.com/ramachandran0505/Rvscas-DevSphere" target="_blank" rel="noopener">Source code</a>
           </div>
         </div>
       </article>
 
-      <article class="proj">
-        <div>
+      <article class="proj reveal">
+        <div class="proj-main">
+          <div class="proj-meta">
+            <span class="kind">Mobile app</span>
+            <span class="proj-year">Offline Finance</span>
+          </div>
           <h3>FinovaX</h3>
           <p class="desc">A finance tracker that stores transactions on the device so users can log expenses and review spending by category offline. The app supports light and dark themes.</p>
           <ol class="flow" aria-label="How it works">
-            <li style="--k:0">Log a transaction</li><li style="--k:1">Save it on the device</li><li style="--k:2">Review spending</li>
+            <li style="--k:0"><span class="step-dot">1</span><span>Log a transaction</span></li>
+            <li style="--k:1"><span class="step-dot">2</span><span>Save it on the device</span></li>
+            <li style="--k:2"><span class="step-dot">3</span><span>Review spending</span></li>
           </ol>
         </div>
         <div class="side">
-          <span class="kind">Mobile app</span>
           <ul class="tech"><li>React Native</li><li>Expo</li><li>AsyncStorage</li></ul>
           <div class="lnks">
             <a class="lnk" href="https://github.com/ramachandran0505/FinovaX" target="_blank" rel="noopener">Source code</a>
@@ -144,54 +229,83 @@
       </article>
 
     </div>
-    <p class="note">All source code is on <a href="https://github.com/ramachandran0505" target="_blank" rel="noopener">github.com/ramachandran0505</a>.</p>
+    <p class="note reveal">All source code is on <a href="https://github.com/ramachandran0505" target="_blank" rel="noopener">github.com/ramachandran0505</a>.</p>
   </div>
 </section>
 
-<section id="stack">
+<section id="stack" class="band-stack">
   <div class="wrap">
-    <h2>Tools I use</h2>
-    <div class="stack-group">
-      <h3>Web and mobile</h3>
-      <div class="stack"><span>JavaScript</span><span>React</span><span>React Native</span><span>Expo</span></div>
+    <div class="sec-head reveal">
+      <h2>Tools I use</h2>
+      <div class="stack-filters" role="group" aria-label="Filter tools by category">
+        <button class="filter-btn is-active" type="button" data-filter="all">All</button>
+        <button class="filter-btn" type="button" data-filter="web">Web and mobile</button>
+        <button class="filter-btn" type="button" data-filter="api">APIs and data</button>
+        <button class="filter-btn" type="button" data-filter="tooling">Tooling</button>
+      </div>
     </div>
-    <div class="stack-group">
-      <h3>APIs and data</h3>
-      <div class="stack"><span>Node.js</span><span>Express</span><span>MongoDB</span></div>
-    </div>
-    <div class="stack-group">
-      <h3>Tooling</h3>
-      <div class="stack"><span>Git</span><span>Postman</span><span>Vercel</span></div>
+    <div class="stack-board reveal" id="stackBoard">
+      <div class="stack-chip" data-cat="web"><span>JavaScript</span><small>Web &amp; mobile</small></div>
+      <div class="stack-chip" data-cat="web"><span>React</span><small>Web &amp; mobile</small></div>
+      <div class="stack-chip" data-cat="web"><span>React Native</span><small>Web &amp; mobile</small></div>
+      <div class="stack-chip" data-cat="web"><span>Expo</span><small>Web &amp; mobile</small></div>
+      <div class="stack-chip" data-cat="api"><span>Node.js</span><small>APIs &amp; data</small></div>
+      <div class="stack-chip" data-cat="api"><span>Express</span><small>APIs &amp; data</small></div>
+      <div class="stack-chip" data-cat="api"><span>MongoDB</span><small>APIs &amp; data</small></div>
+      <div class="stack-chip" data-cat="tooling"><span>Git</span><small>Tooling</small></div>
+      <div class="stack-chip" data-cat="tooling"><span>Postman</span><small>Tooling</small></div>
+      <div class="stack-chip" data-cat="tooling"><span>Vercel</span><small>Tooling</small></div>
     </div>
   </div>
 </section>
 
 <section id="experience">
   <div class="wrap">
-    <h2>Experience and education</h2>
-    <div class="exp">
-      <div class="row"><span class="role">MCA</span><span class="inst">RVS College of Arts and Science, Coimbatore</span><span class="dates">2025 – present</span></div>
-      <div class="row"><span class="role">Web Development Intern</span><span class="inst">IDM Tech Park, Erode</span><span class="dates">May 2024</span></div>
-      <div class="row"><span class="role">BCA</span><span class="inst">Sengunthar Arts and Science College, Tiruchengode</span><span class="dates">2025</span></div>
+    <div class="sec-head reveal">
+      <h2>Experience and education</h2>
     </div>
-    <p class="exp-note">At IDM Tech Park, I helped build and maintain responsive web pages using HTML, CSS, and JavaScript. I'm currently focusing on REST API design, MongoDB indexing, and cloud deployment.</p>
+    <div class="exp" id="expTimeline">
+      <div class="exp-spine" aria-hidden="true"><div class="exp-spine-fill" id="expSpine"></div></div>
+      <div class="row reveal">
+        <span class="role">MCA</span>
+        <span class="inst">RVS College of Arts and Science, Coimbatore</span>
+        <span class="dates">2025 – present</span>
+      </div>
+      <div class="row reveal">
+        <span class="role">Web Development Intern</span>
+        <span class="inst">IDM Tech Park, Erode</span>
+        <span class="dates">May 2024</span>
+      </div>
+      <div class="row reveal">
+        <span class="role">BCA</span>
+        <span class="inst">Sengunthar Arts and Science College, Tiruchengode</span>
+        <span class="dates">2025</span>
+      </div>
+    </div>
+    <p class="exp-note reveal">At IDM Tech Park, I helped build and maintain responsive web pages using HTML, CSS, and JavaScript. I'm currently focusing on REST API design, MongoDB indexing, and cloud deployment.</p>
   </div>
 </section>
 
-<section id="about">
+<section id="about" class="band-about">
   <div class="wrap">
-    <h2>About</h2>
-    <p class="about-txt">I'm Ramachandran B, an MCA student at RVS College of Arts and Science, Coimbatore. I build campus web apps and mobile tools with React, React Native, Node.js, Express and MongoDB. Ramdev Labs is where I do that work.</p>
+    <div class="sec-head reveal">
+      <h2>About</h2>
+    </div>
+    <p class="about-txt reveal">I'm Ramachandran B, an MCA student at RVS College of Arts and Science, Coimbatore. I build campus web apps and mobile tools with React, React Native, Node.js, Express and MongoDB. Ramdev Labs is where I do that work.</p>
   </div>
 </section>
 
 <section id="contact" class="contact dark">
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
   <div class="wrap">
-    <h2>Let's build something.</h2>
-    <div class="row">
+    <h2 class="reveal">Let's build something.</h2>
+    <div class="row reveal">
       <div class="mailbox">
         <a class="mail" href="mailto:hello@ramdevlabs.in">hello@ramdevlabs.in</a>
-        <button class="copy-btn" type="button" id="copyBtn" data-copy="hello@ramdevlabs.in">Copy email</button>
+        <button class="copy-btn" type="button" id="copyBtn" data-copy="hello@ramdevlabs.in">
+          <svg class="copy-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-label">Copy email</span>
+        </button>
       </div>
       <div class="links">
         <a href="https://github.com/ramachandran0505" target="_blank" rel="noopener">GitHub</a>
@@ -210,7 +324,9 @@
   </div>
 </footer>
 
-<a class="totop" id="toTop" href="#top" aria-label="Back to top">↑</a>
+<a class="totop" id="toTop" href="#top" aria-label="Back to top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</a>
 <div class="toast" id="toast" role="status" aria-live="polite">Email copied</div>
 
 <script src="script.js"></script>
