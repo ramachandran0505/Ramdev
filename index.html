@@ -11,11 +11,24 @@
 <meta property="og:description" content="Full-stack web and mobile development with React, React Native, Node.js, Express and MongoDB.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ramdevlabs.in">
+<link rel="canonical" href="https://ramdevlabs.in/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2329'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='700' font-size='38' text-anchor='middle' fill='%2300C4B4'%3ER%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ramachandran B",
+  "alternateName": "Ramdev Labs",
+  "url": "https://ramdevlabs.in/",
+  "email": "mailto:ramachandranboominathan@gmail.com",
+  "jobTitle": "Web and Mobile Developer",
+  "sameAs": [
+    "https://github.com/ramachandran0505",
+    "https://www.linkedin.com/in/ramachandran-exe/"
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,6 +45,7 @@
     <nav id="nav" aria-label="Main">
       <span class="nav-pill" id="navPill" aria-hidden="true"></span>
       <a href="#services">Services</a>
+      <a href="#apps">Apps</a>
       <a href="#work">Projects</a>
       <a href="#stack">Tools</a>
       <a href="#experience">Experience</a>
@@ -75,14 +89,14 @@
       <div class="wb-chrome">
         <div class="wb-dots" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="wb-tabs" role="tablist" aria-label="Profile files">
-          <button class="wb-tab is-active" role="tab" aria-selected="true" data-tab="profile" type="button">profile.js</button>
-          <button class="wb-tab" role="tab" aria-selected="false" data-tab="stack" type="button">stack.json</button>
-          <button class="wb-tab" role="tab" aria-selected="false" data-tab="status" type="button">focus.log</button>
+          <button class="wb-tab is-active" id="tab-profile" role="tab" aria-selected="true" aria-controls="pane-profile" data-tab="profile" type="button">profile.js</button>
+          <button class="wb-tab" id="tab-stack" role="tab" aria-selected="false" aria-controls="pane-stack" data-tab="stack" type="button">stack.json</button>
+          <button class="wb-tab" id="tab-status" role="tab" aria-selected="false" aria-controls="pane-status" data-tab="status" type="button">focus.log</button>
         </div>
         <span class="wb-live"><i aria-hidden="true"></i>Live</span>
       </div>
       <div class="wb-body">
-        <pre class="wb-pane is-active" data-pane="profile"><code><span class="tl" style="--i:0"><span class="tk">const</span> developer = {</span>
+        <pre class="wb-pane is-active" id="pane-profile" role="tabpanel" aria-labelledby="tab-profile" data-pane="profile"><code><span class="tl" style="--i:0"><span class="tk">const</span> developer = {</span>
 <span class="tl" style="--i:1">  name: <span class="ts">"Ramachandran B"</span>,</span>
 <span class="tl" style="--i:2">  studio: <span class="ts">"Ramdev Labs"</span>,</span>
 <span class="tl" style="--i:3">  role: <span class="ts">"Web &amp; mobile developer"</span>,</span>
@@ -91,7 +105,7 @@
 <span class="tl" style="--i:6">  openToWork: <span class="tb">true</span></span>
 <span class="tl" style="--i:7">};<span class="caret"></span></span></code></pre>
 
-        <pre class="wb-pane" data-pane="stack" hidden><code><span class="tl" style="--i:0">{</span>
+        <pre class="wb-pane" id="pane-stack" role="tabpanel" aria-labelledby="tab-stack" data-pane="stack" hidden><code><span class="tl" style="--i:0">{</span>
 <span class="tl" style="--i:1">  <span class="tk">"frontend"</span>: [<span class="ts">"React"</span>, <span class="ts">"JavaScript"</span>, <span class="ts">"HTML/CSS"</span>],</span>
 <span class="tl" style="--i:2">  <span class="tk">"mobile"</span>: [<span class="ts">"React Native"</span>, <span class="ts">"Expo"</span>, <span class="ts">"AsyncStorage"</span>],</span>
 <span class="tl" style="--i:3">  <span class="tk">"backend"</span>: [<span class="ts">"Node.js"</span>, <span class="ts">"Express"</span>, <span class="ts">"REST APIs"</span>],</span>
@@ -99,12 +113,12 @@
 <span class="tl" style="--i:5">  <span class="tk">"tooling"</span>: [<span class="ts">"Git"</span>, <span class="ts">"Postman"</span>, <span class="ts">"Vercel"</span>]</span>
 <span class="tl" style="--i:6">}</span></code></pre>
 
-        <pre class="wb-pane" data-pane="status" hidden><code><span class="tl" style="--i:0"><span class="tc">// Current engineering focus</span></span>
+        <pre class="wb-pane" id="pane-status" role="tabpanel" aria-labelledby="tab-status" data-pane="status" hidden><code><span class="tl" style="--i:0"><span class="tc">// Current engineering focus</span></span>
 <span class="tl" style="--i:1">[01] REST API design &amp; JWT role permissions</span>
 <span class="tl" style="--i:2">[02] MongoDB indexing &amp; query performance</span>
 <span class="tl" style="--i:3">[03] Offline-first React Native storage</span>
 <span class="tl" style="--i:4">[04] Cloud deployment &amp; CI workflows</span>
-<span class="tl" style="--i:5"><span class="tb">ready:</span> <span class="ts">hello@ramdevlabs.in</span><span class="caret"></span></span></code></pre>
+<span class="tl" style="--i:5"><span class="tb">ready:</span> <span class="ts">ramachandranboominathan@gmail.com</span><span class="caret"></span></span></code></pre>
       </div>
     </div>
   </div>
@@ -152,6 +166,94 @@
   </div>
 </section>
 
+<section id="apps" class="band-apps">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Published Apps</h2>
+      <p class="sec-sub">Production mobile software shipped to Google Play.</p>
+    </div>
+
+    <article class="app-spotlight reveal" aria-labelledby="ht-title">
+      <div class="app-content">
+        <div class="app-header">
+          <div class="app-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <path d="M37 11C23 11 13 18 11 33C11 35 12.5 36.5 14.5 36.5C29 36.5 37 26.5 37 11Z" fill="#FFFFFF"/>
+              <path d="M13 28H19.5L22.5 21.5L26 30.5L29 24.5L31.5 28H35" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="app-title-group">
+            <div class="app-badges">
+              <span class="app-badge is-live"><i aria-hidden="true"></i>Published on Google Play</span>
+              <span class="app-badge">Lifestyle</span>
+              <span class="app-badge">Android</span>
+            </div>
+            <h3 id="ht-title">Health Tracker</h3>
+            <p class="app-pkg">com.ram.healthtracker</p>
+          </div>
+        </div>
+
+        <p class="app-tagline">Track daily wellness, habits, and vitals in one place.</p>
+        <p class="app-desc">A clean, distraction-free personal wellness companion designed to help you log daily health routines, stay consistent with fitness goals, and monitor everyday well-being.</p>
+
+        <div class="app-metrics" aria-label="App highlights">
+          <div class="metric-item">
+            <strong>Android</strong>
+            <span>Platform</span>
+          </div>
+          <div class="metric-item">
+            <strong>Dec 10, 2026</strong>
+            <span>Latest Release</span>
+          </div>
+          <div class="metric-item">
+            <strong>100%</strong>
+            <span>Install Base</span>
+          </div>
+        </div>
+
+        <div class="app-actions">
+          <a class="btn primary magnetic" href="https://play.google.com/store/apps/details?id=com.ram.healthtracker" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3a1.5 1.5 0 0 0-.6 1.2v17a1.5 1.5 0 0 0 .6 1.2l.1.1 9.5-9.5v-.2L3.7 2.2l-.1.1zm12.8 12.8-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.1c1.1.6 1.1 1.6 0 2.2l-3.8 2.1-.1.1zm-11.6 6.8 9.9-9.9 2.6 2.6-12 6.8c-.2.1-.4.3-.5.5zm0-19.8c.1.2.3.4.5.5l12 6.8-2.6 2.6-9.9-9.9z"/></svg>
+            <span>Get it on Google Play</span>
+          </a>
+          <a class="btn secondary" href="healthtracker/index.html">App details</a>
+          <a class="btn secondary" href="https://mcatechspace.in/healthtracker" target="_blank" rel="noopener">MCA TechSpace</a>
+        </div>
+      </div>
+
+      <div class="app-preview" aria-hidden="true">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="ps-top">
+              <span class="ps-brand">Health Tracker</span>
+              <span class="ps-pill">Today</span>
+            </div>
+            <div class="ps-ring-card">
+              <div class="ps-ring">
+                <svg viewBox="0 0 80 80" width="72" height="72">
+                  <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(16,185,129,.18)" stroke-width="7"/>
+                  <circle class="ps-ring-arc" cx="40" cy="40" r="32" fill="none" stroke="#10B981" stroke-width="7" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="44"/>
+                </svg>
+                <span>78%</span>
+              </div>
+              <div class="ps-ring-info">
+                <strong>Daily Wellness</strong>
+                <span>4 of 5 habits logged</span>
+              </div>
+            </div>
+            <ul class="ps-habits">
+              <li class="is-done"><span>Morning hydration</span><b>Done</b></li>
+              <li class="is-done"><span>30m walk</span><b>Done</b></li>
+              <li><span>Evening vitals check</span><b>Pending</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section id="work">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -189,7 +291,7 @@
             <span class="kind">Web app</span>
             <span class="proj-year">Department Portal</span>
           </div>
-          <h3>RVSCAS DevSphere</h3>
+          <h3>RVSCAS TechSpace</h3>
           <p class="desc">A portal for MCA projects and events. Students can submit ideas and track their review status. Department administrators use a dashboard to review ideas and moderate feedback.</p>
           <ol class="flow" aria-label="How it works">
             <li style="--k:0"><span class="step-dot">1</span><span>Submit an idea</span></li>
@@ -229,6 +331,73 @@
       </article>
 
     </div>
+    <h3 class="sub-work-title reveal">Web &amp; UI Experiments</h3>
+    <div class="mini-work">
+      <article class="mini-proj reveal" style="--stagger:0">
+        <div class="mini-head">
+          <span class="kind">Web app</span>
+          <h4>E-Commerce Website</h4>
+        </div>
+        <p>Responsive e-commerce platform built with HTML, CSS and JavaScript featuring a product catalog and cart.</p>
+        <ul class="tech"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+        <div class="mini-lnks">
+          <a class="lnk primary-lnk" href="https://ramachandran0505.github.io/skmcart/" target="_blank" rel="noopener">Live site</a>
+          <a class="lnk" href="https://github.com/ramachandran0505/skmcart" target="_blank" rel="noopener">Source code</a>
+        </div>
+      </article>
+
+      <article class="mini-proj reveal" style="--stagger:1">
+        <div class="mini-head">
+          <span class="kind">Interactive Map</span>
+          <h4>Mapping (Map-Route)</h4>
+        </div>
+        <p>Interactive web map displaying routes and location markers using HTML, JavaScript, and Leaflet/Maps API.</p>
+        <ul class="tech"><li>HTML5</li><li>JavaScript</li><li>Maps API</li></ul>
+        <div class="mini-lnks">
+          <a class="lnk primary-lnk" href="https://ramachandran0505.github.io/Map-Route/" target="_blank" rel="noopener">Live site</a>
+          <a class="lnk" href="https://github.com/ramachandran0505/Map-Route" target="_blank" rel="noopener">Source code</a>
+        </div>
+      </article>
+
+      <article class="mini-proj reveal" style="--stagger:2">
+        <div class="mini-head">
+          <span class="kind">UI Interaction</span>
+          <h4>Eye-Ball Tracker</h4>
+        </div>
+        <p>Interactive eyeball built with HTML, CSS, and JavaScript that tracks and follows the user's mouse cursor.</p>
+        <ul class="tech"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+        <div class="mini-lnks">
+          <a class="lnk primary-lnk" href="https://ramachandran0505.github.io/Eyeball/" target="_blank" rel="noopener">Live site</a>
+          <a class="lnk" href="https://github.com/ramachandran0505/Eyeball" target="_blank" rel="noopener">Source code</a>
+        </div>
+      </article>
+
+      <article class="mini-proj reveal" style="--stagger:3">
+        <div class="mini-head">
+          <span class="kind">CSS Motion</span>
+          <h4>Moving-Ball</h4>
+        </div>
+        <p>Smooth continuous motion and bounce effect crafted using core CSS animations and keyframe styling.</p>
+        <ul class="tech"><li>HTML5</li><li>CSS3</li></ul>
+        <div class="mini-lnks">
+          <a class="lnk primary-lnk" href="https://ramachandran0505.github.io/Ball-Moving/" target="_blank" rel="noopener">Live site</a>
+          <a class="lnk" href="https://github.com/ramachandran0505/Ball-Moving" target="_blank" rel="noopener">Source code</a>
+        </div>
+      </article>
+
+      <article class="mini-proj reveal" style="--stagger:4">
+        <div class="mini-head">
+          <span class="kind">Utility</span>
+          <h4>Calculator</h4>
+        </div>
+        <p>Clean calculator interface built with HTML, CSS, and JavaScript for structured arithmetic operations.</p>
+        <ul class="tech"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+        <div class="mini-lnks">
+          <a class="lnk primary-lnk" href="https://ramachandran0505.github.io/Calculator/" target="_blank" rel="noopener">Live site</a>
+          <a class="lnk" href="https://github.com/ramachandran0505/Calculator" target="_blank" rel="noopener">Source code</a>
+        </div>
+      </article>
+    </div>
     <p class="note reveal">All source code is on <a href="https://github.com/ramachandran0505" target="_blank" rel="noopener">github.com/ramachandran0505</a>.</p>
   </div>
 </section>
@@ -238,23 +407,27 @@
     <div class="sec-head reveal">
       <h2>Tools I use</h2>
       <div class="stack-filters" role="group" aria-label="Filter tools by category">
-        <button class="filter-btn is-active" type="button" data-filter="all">All</button>
-        <button class="filter-btn" type="button" data-filter="web">Web and mobile</button>
-        <button class="filter-btn" type="button" data-filter="api">APIs and data</button>
-        <button class="filter-btn" type="button" data-filter="tooling">Tooling</button>
+        <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web and mobile</button>
+        <button class="filter-btn" type="button" data-filter="api" aria-pressed="false">APIs and data</button>
+        <button class="filter-btn" type="button" data-filter="tooling" aria-pressed="false">Tooling</button>
       </div>
     </div>
     <div class="stack-board reveal" id="stackBoard">
-      <div class="stack-chip" data-cat="web"><span>JavaScript</span><small>Web &amp; mobile</small></div>
+      <div class="stack-chip" data-cat="web"><span>HTML5 &amp; CSS3</span><small>Web &amp; mobile</small></div>
+      <div class="stack-chip" data-cat="web"><span>JavaScript (ES6+)</span><small>Web &amp; mobile</small></div>
       <div class="stack-chip" data-cat="web"><span>React</span><small>Web &amp; mobile</small></div>
+      <div class="stack-chip" data-cat="web"><span>Tailwind CSS</span><small>Web &amp; mobile</small></div>
       <div class="stack-chip" data-cat="web"><span>React Native</span><small>Web &amp; mobile</small></div>
       <div class="stack-chip" data-cat="web"><span>Expo</span><small>Web &amp; mobile</small></div>
       <div class="stack-chip" data-cat="api"><span>Node.js</span><small>APIs &amp; data</small></div>
       <div class="stack-chip" data-cat="api"><span>Express</span><small>APIs &amp; data</small></div>
       <div class="stack-chip" data-cat="api"><span>MongoDB</span><small>APIs &amp; data</small></div>
-      <div class="stack-chip" data-cat="tooling"><span>Git</span><small>Tooling</small></div>
+      <div class="stack-chip" data-cat="tooling"><span>Git &amp; GitHub</span><small>Tooling</small></div>
+      <div class="stack-chip" data-cat="tooling"><span>VS Code</span><small>Tooling</small></div>
       <div class="stack-chip" data-cat="tooling"><span>Postman</span><small>Tooling</small></div>
-      <div class="stack-chip" data-cat="tooling"><span>Vercel</span><small>Tooling</small></div>
+      <div class="stack-chip" data-cat="tooling"><span>AWS</span><small>Tooling</small></div>
+      <div class="stack-chip" data-cat="tooling"><span>Vercel &amp; NPM</span><small>Tooling</small></div>
     </div>
   </div>
 </section>
@@ -268,7 +441,7 @@
       <div class="exp-spine" aria-hidden="true"><div class="exp-spine-fill" id="expSpine"></div></div>
       <div class="row reveal">
         <span class="role">MCA</span>
-        <span class="inst">RVS College of Arts and Science, Coimbatore</span>
+        <span class="inst">RVS College of Arts and Science, Coimbatore (83.75% · 1st year)</span>
         <span class="dates">2025 – present</span>
       </div>
       <div class="row reveal">
@@ -278,7 +451,7 @@
       </div>
       <div class="row reveal">
         <span class="role">BCA</span>
-        <span class="inst">Sengunthar Arts and Science College, Tiruchengode</span>
+        <span class="inst">Sengunthar Arts and Science College, Tiruchengode (68%)</span>
         <span class="dates">2025</span>
       </div>
     </div>
@@ -290,8 +463,35 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <h2>About</h2>
+      <p class="sec-sub">The developer behind Ramdev Labs.</p>
     </div>
-    <p class="about-txt reveal">I'm Ramachandran B, an MCA student at RVS College of Arts and Science, Coimbatore. I build campus web apps and mobile tools with React, React Native, Node.js, Express and MongoDB. Ramdev Labs is where I do that work.</p>
+    <div class="about-grid">
+      <div class="about-story reveal">
+        <p class="about-txt">I'm Ramachandran B, an MCA student at RVS College of Arts and Science, Coimbatore. I build campus web apps and mobile tools with React, React Native, Node.js, Express and MongoDB. Ramdev Labs is where I do that work.</p>
+        <p class="about-sub">From role-based campus portals to offline-first Android apps published on Google Play, I focus on clean interfaces, reliable APIs, and shipping software built for everyday use.</p>
+        <div class="about-actions">
+          <a class="btn primary magnetic" href="#contact">Get in touch</a>
+          <a class="btn secondary" href="https://www.linkedin.com/in/ramachandran-exe/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <aside class="about-card reveal" style="--stagger:1" aria-label="Developer snapshot">
+        <div class="about-card-head">
+          <div class="about-avatar" aria-hidden="true">RB</div>
+          <div>
+            <strong>Ramachandran B</strong>
+            <span>Founder, Ramdev Labs</span>
+          </div>
+          <span class="about-status"><i aria-hidden="true"></i>Available</span>
+        </div>
+        <dl class="about-facts">
+          <div><dt>Hometown</dt><dd>Thiruvarur, TN</dd></div>
+          <div><dt>Studying</dt><dd>Coimbatore, India</dd></div>
+          <div><dt>Education</dt><dd>MCA (2025 – present)</dd></div>
+          <div><dt>Published App</dt><dd>Health Tracker on Google Play</dd></div>
+          <div><dt>Current Focus</dt><dd>REST APIs, MongoDB &amp; Cloud</dd></div>
+        </dl>
+      </aside>
+    </div>
   </div>
 </section>
 
@@ -301,15 +501,19 @@
     <h2 class="reveal">Let's build something.</h2>
     <div class="row reveal">
       <div class="mailbox">
-        <a class="mail" href="mailto:hello@ramdevlabs.in">hello@ramdevlabs.in</a>
-        <button class="copy-btn" type="button" id="copyBtn" data-copy="hello@ramdevlabs.in">
-          <svg class="copy-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span class="copy-label">Copy email</span>
-        </button>
+        <a class="mail" href="mailto:ramachandranboominathan@gmail.com">ramachandranboominathan@gmail.com</a>
+        <div class="contact-actions">
+          <button class="copy-btn" type="button" id="copyBtn" data-copy="ramachandranboominathan@gmail.com">
+            <svg class="copy-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="copy-label">Copy email</span>
+          </button>
+          <a class="phone-lnk" href="tel:+916381122084">+91 63811 22084</a>
+        </div>
       </div>
       <div class="links">
         <a href="https://github.com/ramachandran0505" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/ramachandran-exe/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/ram__pvtz?evlk=YnVuOTRnY3UzOTB2" target="_blank" rel="noopener">Instagram</a>
       </div>
     </div>
   </div>
@@ -329,6 +533,6 @@
 </a>
 <div class="toast" id="toast" role="status" aria-live="polite">Email copied</div>
 
-<script src="script.js"></script>
+<script src="script.js" defer></script>
 </body>
 </html>

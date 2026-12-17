@@ -25,24 +25,46 @@
       btn.focus();
     }
   });
+  document.addEventListener('click', function(e){
+    if(btn.getAttribute('aria-expanded') === 'true' && hdr.contains && !hdr.contains(e.target)){
+      setMenu(false);
+    }
+  });
   window.addEventListener('resize', function(){
     if(window.innerWidth > 760) setMenu(false);
     movePill(nav.querySelector('a[aria-current="true"]') || navLinks[0]);
   });
 
   function movePill(target){
-    if(!target || !navPill || window.innerWidth <= 760) return;
+    if(!navPill || window.innerWidth <= 760){
+      navLinks.forEach(function(a){ a.classList.remove('is-pill-active'); });
+      return;
+    }
+    if(!target){
+      navPill.classList.remove('is-ready');
+      navLinks.forEach(function(a){ a.classList.remove('is-pill-active'); });
+      return;
+    }
     navPill.style.width = target.offsetWidth + 'px';
-    navPill.style.transform = 'translate(' + target.offsetLeft + 'px, -50%)';
+    navPill.style.transform = 'translateX(' + target.offsetLeft + 'px)';
     navPill.classList.add('is-ready');
+    navLinks.forEach(function(a){
+      a.classList.toggle('is-pill-active', a === target);
+    });
   }
   navLinks.forEach(function(link){
     link.addEventListener('mouseenter', function(){ movePill(link); });
+    link.addEventListener('focus', function(){ movePill(link); });
   });
   nav.addEventListener('mouseleave', function(){
-    movePill(nav.querySelector('a[aria-current="true"]') || navLinks[0]);
+    movePill(nav.querySelector('a[aria-current="true"]') || null);
   });
-  if(navLinks.length) movePill(navLinks[0]);
+  movePill(nav.querySelector('a[aria-current="true"]') || null);
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){
+      movePill(nav.querySelector('a[aria-current="true"]') || null);
+    });
+  }
 
   /* Scroll Progress, Header Shadow, Back-to-Top & Timeline Spine */
   var bar = document.getElementById('bar');
@@ -74,31 +96,45 @@
       requestAnimationFrame(onScroll);
     }
   }, {passive: true});
-  onScroll();
+  requestAnimationFrame(onScroll);
 
   /* Interactive Workbench Tabs & Subtle 3D Tilt */
   var workbench = document.getElementById('workbench');
   if(workbench){
-    var tabs = workbench.querySelectorAll('.wb-tab');
+    var tabs = Array.prototype.slice.call(workbench.querySelectorAll('.wb-tab'));
     var panes = workbench.querySelectorAll('.wb-pane');
 
-    tabs.forEach(function(tab){
-      tab.addEventListener('click', function(){
-        var target = tab.getAttribute('data-tab');
-        tabs.forEach(function(t){
-          var active = t === tab;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-        panes.forEach(function(pane){
-          var match = pane.getAttribute('data-pane') === target;
-          pane.hidden = !match;
-          pane.classList.remove('is-active');
-          if(match){
-            void pane.offsetWidth;
-            pane.classList.add('is-active');
-          }
-        });
+    function activateTab(tab){
+      var target = tab.getAttribute('data-tab');
+      tabs.forEach(function(t){
+        var active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panes.forEach(function(pane){
+        var match = pane.getAttribute('data-pane') === target;
+        pane.hidden = !match;
+        pane.classList.remove('is-active');
+        if(match){
+          void pane.offsetWidth;
+          pane.classList.add('is-active');
+        }
+      });
+    }
+
+    tabs.forEach(function(tab, idx){
+      tab.addEventListener('click', function(){ activateTab(tab); });
+      tab.addEventListener('keydown', function(e){
+        var next = null;
+        if(e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+        else if(e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+        else if(e.key === 'Home') next = tabs[0];
+        else if(e.key === 'End') next = tabs[tabs.length - 1];
+        if(next){
+          e.preventDefault();
+          activateTab(next);
+          next.focus();
+        }
       });
     });
 
@@ -136,7 +172,11 @@
   filterBtns.forEach(function(fbtn){
     fbtn.addEventListener('click', function(){
       var cat = fbtn.getAttribute('data-filter');
-      filterBtns.forEach(function(b){ b.classList.toggle('is-active', b === fbtn); });
+      filterBtns.forEach(function(b){
+        var active = b === fbtn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
       stackChips.forEach(function(chip){
         var show = cat === 'all' || chip.getAttribute('data-cat') === cat;
         chip.classList.toggle('is-hidden', !show);
@@ -163,50 +203,52 @@
   /* Copy Email with Morphing Label + Toast */
   var toast = document.getElementById('toast');
   var copyBtn = document.getElementById('copyBtn');
-  var copyLabel = copyBtn.querySelector('.copy-label');
-  var toastTimer, copyTimer;
+  if(copyBtn && toast){
+    var copyLabel = copyBtn.querySelector('.copy-label');
+    var toastTimer, copyTimer;
 
-  function showToast(msg){
-    toast.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+    }
+    function markCopied(ok){
+      if(ok){
+        copyBtn.classList.add('is-copied');
+        copyLabel.textContent = 'Copied!';
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function(){
+          copyBtn.classList.remove('is-copied');
+          copyLabel.textContent = 'Copy email';
+        }, 2000);
+        showToast('Email copied');
+      }else{
+        showToast('Copy failed. Select the email and copy it.');
+      }
+    }
+    copyBtn.addEventListener('click', function(){
+      var value = this.getAttribute('data-copy');
+      function fallback(){
+        var a = document.createElement('textarea');
+        a.value = value;
+        a.setAttribute('readonly', '');
+        a.style.position = 'fixed';
+        a.style.opacity = '0';
+        document.body.appendChild(a);
+        a.select();
+        var ok = false;
+        try{ ok = document.execCommand('copy'); }catch(e){}
+        document.body.removeChild(a);
+        markCopied(ok);
+      }
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(value).then(function(){ markCopied(true); }, fallback);
+      }else{
+        fallback();
+      }
+    });
   }
-  function markCopied(ok){
-    if(ok){
-      copyBtn.classList.add('is-copied');
-      copyLabel.textContent = 'Copied!';
-      clearTimeout(copyTimer);
-      copyTimer = setTimeout(function(){
-        copyBtn.classList.remove('is-copied');
-        copyLabel.textContent = 'Copy email';
-      }, 2000);
-      showToast('Email copied');
-    }else{
-      showToast('Copy failed. Select the email and copy it.');
-    }
-  }
-  copyBtn.addEventListener('click', function(){
-    var value = this.getAttribute('data-copy');
-    function fallback(){
-      var a = document.createElement('textarea');
-      a.value = value;
-      a.setAttribute('readonly', '');
-      a.style.position = 'fixed';
-      a.style.opacity = '0';
-      document.body.appendChild(a);
-      a.select();
-      var ok = false;
-      try{ ok = document.execCommand('copy'); }catch(e){}
-      document.body.removeChild(a);
-      markCopied(ok);
-    }
-    if(navigator.clipboard && window.isSecureContext){
-      navigator.clipboard.writeText(value).then(function(){ markCopied(true); }, fallback);
-    }else{
-      fallback();
-    }
-  });
 
   /* Intersection Observers: Reveals & Nav Spy */
   if('IntersectionObserver' in window){
@@ -232,7 +274,7 @@
         }
       });
     }, {rootMargin: '-40% 0px -52% 0px'});
-    ['services','work','stack','experience','about','contact'].forEach(function(id){
+    ['services','apps','work','stack','experience','about','contact'].forEach(function(id){
       var s = document.getElementById(id);
       if(s) spy.observe(s);
     });
